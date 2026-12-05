@@ -26,7 +26,14 @@ with GNU Stow.
 ## tmux keys
 
 The prefix is `C-a`. Status line on top shows windows on the left and the
-session, CPU and battery (on machines that have one) on the right.
+session, CPU, battery (on machines that have one) and time on the right.
+
+- The session pill turns red while tmux waits for the key after the prefix,
+  and yellow in copy mode.
+- A background window's name turns cyan when it has new output and red when
+  it rings the bell.
+- With more than one pane, each pane's border shows its number, program and
+  directory, and text in the panes you're not in is dimmed.
 
 | Keys | Does |
 |---|---|
@@ -34,6 +41,7 @@ session, CPU and battery (on machines that have one) on the right.
 | `Prefix` + `H` `J` `K` `L` | Resize the pane (hold to repeat) |
 | `Prefix` + `\|` / `-` | Split side by side / top and bottom, in the same directory |
 | `Prefix` + `c` | New window in the same directory |
+| `Prefix` + `g` / `t` | Floating lazygit / shell in the current directory |
 | `Prefix` + `[`, then `v` / `C-v`, `y` | Copy mode: select / block select, copy to the system clipboard |
 | `Prefix` + `C-s` / `C-r` | Save / restore sessions (also saved every 15 minutes and restored when tmux starts) |
 | `Prefix` + `r` | Reload the config |
