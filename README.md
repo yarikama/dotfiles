@@ -40,6 +40,9 @@ session, CPU and battery (on machines that have one) on the right.
 
 Copying works over SSH too: tmux sends the text to Ghostty with OSC 52.
 
+Ghostty's first window attaches to the most recent tmux session, or starts
+tmux (restoring the last saved sessions) when it isn't running.
+
 ## Theme: Monokai Pro everywhere
 
 | Where | How it matches |

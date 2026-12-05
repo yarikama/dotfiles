@@ -44,3 +44,11 @@ confirm-close-surface = false
 # Left Option acts as Alt (Neovim's Alt-j/k, Alt-Up/Down move lines);
 # right Option still types special characters.
 macos-option-as-alt = left
+
+# --- tmux ---
+# The first window Ghostty opens attaches to the most recent tmux session, or
+# starts tmux (and tmux-continuum restores the last saved sessions) when no
+# server is running. Later windows and tabs open a plain shell. A login zsh
+# runs it so Homebrew's tmux is on PATH even when Ghostty starts from the Dock.
+# Detaching (prefix+d) closes this window, since tmux was its command.
+initial-command = /bin/zsh -lc "tmux attach || tmux new -s main"
