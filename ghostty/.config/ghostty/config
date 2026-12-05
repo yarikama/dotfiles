@@ -14,6 +14,10 @@ theme = Monokai Pro
 # --- Window ---
 window-padding-x = 10
 window-padding-y = 10
+# Initial size of new windows, in cells. btop needs at least 80x24; clamped to
+# the screen if larger. Existing windows keep their size.
+window-width = 120
+window-height = 34
 
 # macOS only (Linux builds accept these and ignore them):
 # tabs live in the titlebar instead of a separate bar
@@ -36,3 +40,7 @@ shell-integration-features = ssh-env,ssh-terminfo
 # --- Behaviour ---
 copy-on-select = true
 confirm-close-surface = false
+
+# Left Option acts as Alt (Neovim's Alt-j/k, Alt-Up/Down move lines);
+# right Option still types special characters.
+macos-option-as-alt = left
