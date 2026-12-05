@@ -28,8 +28,8 @@ with GNU Stow.
 The prefix is `C-a`. Status line on top shows windows on the left and the
 session, CPU, battery (on machines that have one) and time on the right.
 
-- The session pill turns red while tmux waits for the key after the prefix,
-  and yellow in copy mode.
+- The session pill and the current window turn red while tmux waits for the key after the prefix,
+  and the session pill turns yellow in copy mode.
 - A background window's name turns cyan when it has new output and red when
   it rings the bell.
 - With more than one pane, each pane's border shows its number, program and
