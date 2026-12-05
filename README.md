@@ -17,11 +17,28 @@ with GNU Stow.
 | Package | Links to | What it is |
 |---|---|---|
 | `zsh` | `~/.zshrc`, `~/.zshenv`, `~/.p10k.zsh` | zinit, Powerlevel10k, fzf-tab, zoxide |
-| `tmux` | `~/.tmux.conf` | `C-a` prefix, status line on top |
+| `tmux` | `~/.tmux.conf` | `C-a` prefix, vi copy mode, sessions saved and restored (see below) |
 | `nvim` | `~/.config/nvim` | LazyVim |
 | `ghostty` | `~/.config/ghostty/config` | Terminal: font, theme, transparency |
 | `lazygit` | `~/.config/lazygit/config.yml` | Git TUI colours, delta as its diff pager |
 | `git` | `~/.config/git/config` | delta for `git diff` / `show` / `log -p`; identity stays in `~/.gitconfig` |
+
+## tmux keys
+
+The prefix is `C-a`. Status line on top shows windows on the left and the
+session, CPU and battery (on machines that have one) on the right.
+
+| Keys | Does |
+|---|---|
+| `Prefix` + `h` `j` `k` `l` | Move between panes |
+| `Prefix` + `H` `J` `K` `L` | Resize the pane (hold to repeat) |
+| `Prefix` + `\|` / `-` | Split side by side / top and bottom, in the same directory |
+| `Prefix` + `c` | New window in the same directory |
+| `Prefix` + `[`, then `v` / `C-v`, `y` | Copy mode: select / block select, copy to the system clipboard |
+| `Prefix` + `C-s` / `C-r` | Save / restore sessions (also saved every 15 minutes and restored when tmux starts) |
+| `Prefix` + `r` | Reload the config |
+
+Copying works over SSH too: tmux sends the text to Ghostty with OSC 52.
 
 ## Theme: Monokai Pro everywhere
 
