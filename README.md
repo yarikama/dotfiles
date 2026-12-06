@@ -47,6 +47,7 @@ left and battery (on machines that have one), CPU and time on the right.
 | `Prefix` + `[`, then `v` / `C-v`, `y` | Copy mode: select / block select, copy to the system clipboard |
 | `Prefix` + `C-s` / `C-r` | Save / restore sessions (also saved every 15 minutes and restored when tmux starts) |
 | `Prefix` + `r` | Reload the config |
+| `Prefix` + `Space` | Menu of actions (which-key): windows, panes, sessions, lazygit, and more |
 | `Prefix` + `?` / `/` | List every key with its description / describe the next key pressed |
 
 Copying works over SSH too: tmux sends the text to Ghostty with OSC 52.
