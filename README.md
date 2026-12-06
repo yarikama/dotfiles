@@ -25,8 +25,8 @@ with GNU Stow.
 
 ## tmux keys
 
-The prefix is `C-a`. Status line on top shows windows on the left and the
-session, CPU, battery (on machines that have one) and time on the right.
+The prefix is `C-a`. Status line on top shows the session and windows on the
+left and battery (on machines that have one), CPU and time on the right.
 
 - The session pill and the current window turn red while tmux waits for the key after the prefix,
   and the session pill turns yellow in copy mode.
