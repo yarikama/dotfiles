@@ -72,6 +72,18 @@ for pkg in nvim tmux zsh ghostty lazygit git; do
   stow -t "$HOME" "$pkg"
 done
 
+# Install the plugins listed in .tmux.conf now, so the status line has its
+# CPU and battery fields without pressing Prefix + I first.
+echo -e "${GREEN}Installing tmux plugins...${NC}"
+"$HOME/.tmux/plugins/tpm/bin/install_plugins" || echo "Plugin install failed; press Prefix + I inside tmux instead"
+
+# The config uses options from tmux 3.4 (passthrough for notifications,
+# popup titles and borders). Older tmux still starts but skips them.
+tmux_version=$(tmux -V | grep -oE '[0-9]+(\.[0-9]+)?' | head -1)
+if awk -v v="$tmux_version" 'BEGIN { split(v, a, "."); exit !(a[1] < 3 || (a[1] == 3 && a[2] < 4)) }'; then
+  echo -e "${BLUE}tmux $tmux_version is older than 3.4: notifications through tmux and popup styling won't work.${NC}"
+fi
+
 if [ "$SHELL" != "$(which zsh)" ]; then
   echo -e "${GREEN}Changing default shell to zsh...${NC}"
   chsh -s "$(which zsh)" || echo "chsh failed; run it yourself or use: sudo chsh -s $(which zsh) $USER"
@@ -81,6 +93,5 @@ echo -e "${BLUE}==================================================${NC}"
 echo -e "${GREEN}Installation Complete!${NC}"
 echo -e "${BLUE}Final Steps:${NC}"
 echo -e "1. Restart your terminal or run: ${GREEN}source ~/.zshrc${NC}"
-echo -e "2. Open tmux and press ${GREEN}Prefix + I${NC} to install tmux plugins."
-echo -e "3. Open nvim, LazyVim will handle the rest automatically."
+echo -e "2. Open nvim, LazyVim will handle the rest automatically."
 echo -e "${BLUE}==================================================${NC}"
