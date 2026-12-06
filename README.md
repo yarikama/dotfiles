@@ -32,6 +32,8 @@ session, CPU, battery (on machines that have one) and time on the right.
   and the session pill turns yellow in copy mode.
 - A background window's name turns cyan when it has new output and red when
   it rings the bell.
+- Windows name themselves after the folder in a shell, `✻ folder` while Claude
+  Code runs, and the program otherwise. A window renamed with `Prefix ,` keeps its name.
 - With more than one pane, each pane's border shows its number, program and
   directory, and text in the panes you're not in is dimmed.
 
