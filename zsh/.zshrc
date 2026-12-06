@@ -1,3 +1,7 @@
+# Tools installed per user (e.g. on Linux servers without sudo) live here.
+# Set it first so the `command -v` checks below can find them.
+export PATH="$HOME/.local/bin:$PATH"
+
 
 ### Added by Zinit's installer
 if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
@@ -90,8 +94,6 @@ zstyle ':fzf-tab:__zoxide_z:*' fzf-preview "$_LS_PREVIEW"
 # Aliases
 alias e='exit'
 alias cl='clear'
-
-export PATH="$HOME/.local/bin:$PATH"
 
 # macOS only: Google Cloud SDK installed via Homebrew
 if [[ "$OSTYPE" == darwin* ]]; then
