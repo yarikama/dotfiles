@@ -6,6 +6,11 @@ return {
     opts = {
       servers = {
         pyright = {
+          -- Don't offer names from other modules in completion: accepting one
+          -- (e.g. with <Tab>) silently added stray imports at the top of the file.
+          settings = {
+            python = { analysis = { autoImportCompletions = false } },
+          },
           before_init = function(_, config)
             local root = config.root_dir
             if not root then
