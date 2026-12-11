@@ -11,4 +11,4 @@
 
 # Settings for one machine only (not in this repo), e.g. KUBECONFIG on the k3s
 # server, where kubectl otherwise reads the root-only /etc/rancher/k3s/k3s.yaml.
-[[ -r $HOME/.zshenv.local ]] && source $HOME/.zshenv.local
+if [[ -r $HOME/.zshenv.local ]]; then source $HOME/.zshenv.local; fi
