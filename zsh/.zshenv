@@ -8,3 +8,7 @@
 # in that environment only. It lives here, not in .zshrc, because the
 # snapshot does not keep variables exported by .zshrc.
 [[ -n ${CLAUDECODE:-} ]] && export _ZO_DOCTOR=0
+
+# Settings for one machine only (not in this repo), e.g. KUBECONFIG on the k3s
+# server, where kubectl otherwise reads the root-only /etc/rancher/k3s/k3s.yaml.
+if [[ -r $HOME/.zshenv.local ]]; then source $HOME/.zshenv.local; fi
