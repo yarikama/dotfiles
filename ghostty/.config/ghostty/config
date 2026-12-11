@@ -4,6 +4,11 @@
 
 # --- Font ---
 font-family = "JetBrainsMono Nerd Font"
+# Chinese and other CJK text is not in JetBrains Mono, so macOS picks a fallback
+# font per character, and the pick can change between launches and reloads.
+# Pinning PingFang SC as the second family keeps Chinese in one font (SC-style
+# punctuation: commas and full stops sit low-left instead of centred).
+font-family = "PingFang SC"
 font-size = 18
 
 # --- Theme ---
@@ -52,3 +57,10 @@ macos-option-as-alt = left
 # runs it so Homebrew's tmux is on PATH even when Ghostty starts from the Dock.
 # Detaching (prefix+d) closes this window, since tmux was its command.
 initial-command = /bin/zsh -lc "tmux attach || tmux new -s main"
+
+# Cmd+Left / Cmd+Right send the same bytes as the real Home / End keys
+# (Fn+Left / Fn+Right). tmux puts Ghostty in application cursor mode, where
+# Home is \eOH and End is \eOF. Ghostty's default (Ctrl-A / Ctrl-E) clashed
+# with the tmux prefix C-a, and \e[1~ printed "1~" in Claude Code's input box.
+keybind = super+arrow_left=text:\x1bOH
+keybind = super+arrow_right=text:\x1bOF
